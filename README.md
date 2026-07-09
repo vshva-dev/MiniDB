@@ -88,15 +88,9 @@ know or care whether a page holds table rows or B+ tree nodes.
 | 6. SQL tokenizer + parser | Hand-written recursive-descent parser for `CREATE TABLE`, `INSERT INTO ... VALUES`, `SELECT ... FROM ... WHERE`, `UPDATE ... SET ... WHERE`, `DELETE FROM ... WHERE` |
 | 7. Query executor | Chooses an index range-scan when the `WHERE` clause constrains the indexed column, otherwise falls back to a full linear scan |
 | 8. Generalized schema | Any number of tables, each with its own arbitrary set of `INT`/`TEXT` columns — nothing is hardcoded to one table shape |
-| 10. Benchmark + polish | `benchmark/benchmark.cpp` measures B+ tree vs. linear scan lookup time at 10K/100K/1M rows |
+| 9. Benchmark + polish | `benchmark/benchmark.cpp` measures B+ tree vs. linear scan lookup time at 10K/100K/1M rows |
 
-**Intentionally skipped:** stage 9 (write-ahead log). It's the one piece
-labeled *stretch* in the original project plan, and it's the most complex to
-get right (ordering guarantees, replay-on-crash-recovery). Instead, data is
-flushed to disk at safe checkpoints (after every REPL statement, and on
-clean shutdown) — durable in the common case, but a crash between flushes can
-lose the most recent writes. That's the direct, honest cost of not having a
-WAL, and it's called out explicitly rather than glossed over.
+
 
 ## Building and running
 
